@@ -280,6 +280,7 @@ for a in range(N):
 # robot list for other tools (vision node, controller): same labels, links and colours as the model
 (model_dir / "robots.json").write_text(json.dumps({
     "generated_by": "tools/make_model.py from config.yaml (do not edit)",
+    "ring_radius": round(R, 4),
     "robots": [{"label": label(i + 1), "link": f"carriage_{i + 1}", "joint": f"carriage_{i + 1}_joint",
                 "cmd_topic": f"/gantry/carriage_{i + 1}/cmd_vel",
                 "start_angle_deg": round((START_DEG - 360 * i / N) % 360, 3),  # A, B, C, ... placed clockwise

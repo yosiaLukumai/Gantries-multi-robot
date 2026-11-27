@@ -1,5 +1,6 @@
 {
   "generated_by": "tools/make_model.py from config.yaml (do not edit)",
+  "ring_radius": 0.425,
   "robots": [
     {
       "label": "A",
