@@ -30,6 +30,7 @@ setup(
             'angle_printer = gantry_nodes.angle_printer:main',
             'frame_saver = gantry_nodes.frame_saver:main',
             'color_mask = gantry_nodes.color_mask:main',
+            'robot_tracker = gantry_nodes.robot_tracker:main',
         ],
     },
 )

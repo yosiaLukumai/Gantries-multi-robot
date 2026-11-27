@@ -2,6 +2,7 @@
 
     ros2 launch gantry_nodes ros.launch.py                  # bridges + angle_printer
     ros2 launch gantry_nodes ros.launch.py viewer:=true     # + a window showing the overhead camera
+    ros2 launch gantry_nodes ros.launch.py tracker:=true    # + robot_tracker and a window with what it sees
     ros2 launch gantry_nodes ros.launch.py printer:=false   # bridges only
 
 What it starts:
@@ -11,6 +12,7 @@ What it starts:
        - overhead camera images         /overhead/camera               Gazebo -> ROS 2  ( [ )
   2. angle_printer (prints theta, x, y of every robot once per second)
   3. (viewer:=true) rqt_image_view showing /overhead/camera
+  4. (tracker:=true) robot_tracker + rqt_image_view showing /vision/debug
 
 The robot count comes from sim/models/gantry/robots.json (written by run_sim.sh from
 config.yaml), so change config.yaml, relaunch Gazebo, then relaunch this.
@@ -76,7 +78,22 @@ def make_nodes(context):
         condition=IfCondition(LaunchConfiguration('viewer')),
     )
 
-    return [bridge, printer, viewer]
+    tracker = Node(
+        package='gantry_nodes',
+        executable='robot_tracker',
+        parameters=[{'robots_file': str(path)}],
+        output='screen',
+        condition=IfCondition(LaunchConfiguration('tracker')),
+    )
+    tracker_view = Node(
+        package='rqt_image_view',
+        executable='rqt_image_view',
+        name='tracker_view',
+        arguments=['/vision/debug'],
+        prefix='/usr/bin/python3',
+        condition=IfCondition(LaunchConfiguration('tracker')),
+    )
+    return [bridge, printer, viewer, tracker, tracker_view]
 
 
 def generate_launch_description():
@@ -85,6 +102,8 @@ def generate_launch_description():
                               description='also start angle_printer'),
         DeclareLaunchArgument('viewer', default_value='false',
                               description='open a window showing the overhead camera'),
+        DeclareLaunchArgument('tracker', default_value='false',
+                              description='start robot_tracker and a window showing /vision/debug'),
         DeclareLaunchArgument('robots_file', default_value='',
                               description='path to sim/models/gantry/robots.json (found automatically if empty)'),
         OpaqueFunction(function=make_nodes),
