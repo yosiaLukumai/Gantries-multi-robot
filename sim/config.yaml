@@ -2,7 +2,7 @@
 # (the launcher regenerates models/gantry/model.sdf from this file every time).
 
 robots:
-  count: 3                  # robots are spaced evenly: 360/count degrees apart (2 -> 180, 3 -> 120, 4 -> 90)
+  count: 4                  # robots are spaced evenly: 360/count degrees apart (2 -> 180, 3 -> 120, 4 -> 90)
   first_angle_deg: 180      # where robot A starts. 0 = +X (right), 90 = +Y (top), 180 = left
   speeds: [0.4, 0.4, 0.4, 0.4, 0.4]  # rad/s for A, B, C, ... used by tools/drive.py (+ = counter-clockwise from above)
                               # missing entries = 0 (robot stays still)
