@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!-- Ring world: N independent robots on the circular rail, watched from above by one
-     elevated camera (roadmap/image.png). The GUI opens with an angled view, with the
+     elevated camera (concept: main README.md). The GUI opens with an angled view, with the
      overhead camera's own feed docked on the right. -->
 <sdf version="1.9">
   <world name="gantry_ring">

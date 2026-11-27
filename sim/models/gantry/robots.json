@@ -19,7 +19,7 @@
       "link": "carriage_2",
       "joint": "carriage_2_joint",
       "cmd_topic": "/gantry/carriage_2/cmd_vel",
-      "start_angle_deg": 108.0,
+      "start_angle_deg": 60.0,
       "rgb": [
         0.4,
         0.3,
@@ -32,39 +32,13 @@
       "link": "carriage_3",
       "joint": "carriage_3_joint",
       "cmd_topic": "/gantry/carriage_3/cmd_vel",
-      "start_angle_deg": 36.0,
+      "start_angle_deg": 300.0,
       "rgb": [
         1.0,
         0.72,
         0.84
       ],
       "hue_deg": 334.3
-    },
-    {
-      "label": "D",
-      "link": "carriage_4",
-      "joint": "carriage_4_joint",
-      "cmd_topic": "/gantry/carriage_4/cmd_vel",
-      "start_angle_deg": 324.0,
-      "rgb": [
-        1.0,
-        0.65,
-        0.15
-      ],
-      "hue_deg": 35.3
-    },
-    {
-      "label": "E",
-      "link": "carriage_5",
-      "joint": "carriage_5_joint",
-      "cmd_topic": "/gantry/carriage_5/cmd_vel",
-      "start_angle_deg": 252.0,
-      "rgb": [
-        0.25,
-        0.7,
-        0.95
-      ],
-      "hue_deg": 201.4
     }
   ]
 }

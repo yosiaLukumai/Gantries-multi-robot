@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate models/gantry/model.sdf from sim/config.yaml: a circular rail with
 N independent robots and one elevated overhead camera above the ring centre
-(see roadmap/image.png).
+(see the concept in the main README.md).
 
 Every robot (carriage) is its own link on its own revolute joint about the
 ring's vertical axis, with its own velocity controller:

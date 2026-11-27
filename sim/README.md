@@ -1,7 +1,7 @@
 # Gantry simulation (Gazebo Harmonic)
 
 Independent robots (A, B, C, ...) on a circular rail, watched from above by one
-elevated camera at the ring centre — see `../roadmap/image.png`.
+elevated camera at the ring centre — see the concept in [../README.md](../README.md).
 
 ## Configure → run
 All settings are in **`sim/config.yaml`**:
