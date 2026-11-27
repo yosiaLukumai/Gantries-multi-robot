@@ -1,0 +1,22 @@
+# Gantry sim configuration. Edit this, then run ./sim/run_sim.sh
+# (the launcher regenerates models/gantry/model.sdf from this file every time).
+
+robots:
+  count: 5                  # robots are spaced evenly: 360/count degrees apart (2 -> 180, 3 -> 120, 4 -> 90)
+  first_angle_deg: 180      # where robot A starts. 0 = +X (right), 90 = +Y (top), 180 = left
+  speeds: [0.4, 0.4, 0.4, 0.4, 0.4]  # rad/s for A, B, C, ... used by tools/drive.py (+ = counter-clockwise from above)
+                              # missing entries = 0 (robot stays still)
+
+gantry:
+  orientation: up           # up   = robots ride on top of the rail, work surface facing up (toward the camera)
+                            # down = robots hang under the rail (original CAD orientation)
+  rail_height: 0.9          # rail centre height above the floor, metres
+  ring_radius: 0.425        # radius of the circle the robot centres travel on, metres (CAD = 0.425)
+                            # the rail keeps its CAD profile; robots and legs move with it
+
+camera:                     # one elevated camera above the ring centre, looking straight down
+  height_above_rail: 1.8    # metres; higher = wider view
+  width: 800                # pixels
+  height: 800
+  fps: 30
+  fov_deg: 60               # horizontal field of view

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ROS 2 workspace build output
+build/
+install/
+log/
+
+# Simulation run data / recordings
+runs/
+*.bag
+*.mcap
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# SolidWorks lock/temp files
+~$*
