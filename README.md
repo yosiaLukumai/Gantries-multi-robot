@@ -59,6 +59,7 @@ realistic disturbances and experiments → real hardware.
 
 - `3D Modelling /` — SolidWorks parts and assemblies
 - `sim/` — Gazebo simulation (configurable number of robots, colours, ring size, overhead camera)
+- `ros_ws/` — ROS 2 nodes: Gazebo bridges, joint-angle readout, colour-based robot tracking ([ros_ws/README.md](ros_ws/README.md))
 
 ## Requirements
 
