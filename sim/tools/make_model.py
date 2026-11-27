@@ -14,6 +14,7 @@ Robots are labelled A, B, C, ... = carriage_1, carriage_2, carriage_3, ...
 Usage: python3 make_model.py [--config path/to/config.yaml]   (run_sim.sh calls this for you)
 """
 import argparse
+import colorsys
 import json
 import math
 import struct
@@ -101,15 +102,41 @@ r_outer_mid = ring_r[1] - 0.021 + DR   # middle of the outer ring band
 r_inner_mid = ring_r[0] - 0.021 + DR   # middle of the inner ring band
 cx0, cx1 = cx0 + DR, cx1 + DR          # robots move outward with the rail
 
-# ---- robot colours (sketch: A green, B purple, C pink), cycles for N > 6 --
-COLOURS = [
-    (0.55, 0.92, 0.70),  # A green
-    (0.40, 0.30, 0.85),  # B purple
-    (1.00, 0.72, 0.84),  # C pink
-    (1.00, 0.65, 0.15),  # D orange
-    (0.25, 0.70, 0.95),  # E blue
-    (0.95, 0.90, 0.25),  # F yellow
-]
+# ---- robot colours (sketch: A green, B purple, C pink) ---------------------
+# Taken from robots.colours in config.yaml (names or [r, g, b]). Robots beyond the
+# list get a generated hue as far as possible from the hues already used, so every
+# robot stays distinguishable for colour-based vision.
+NAMED = {
+    "green": (0.55, 0.92, 0.70), "purple": (0.40, 0.30, 0.85), "pink": (1.00, 0.72, 0.84),
+    "orange": (1.00, 0.65, 0.15), "blue": (0.25, 0.70, 0.95), "yellow": (0.95, 0.90, 0.25),
+    "red": (0.95, 0.20, 0.20), "cyan": (0.20, 0.90, 0.90), "white": (0.95, 0.95, 0.95),
+}
+
+
+def parse_colour(c, i):
+    if isinstance(c, str):
+        if c.lower() not in NAMED:
+            raise SystemExit(f"robots.colours[{i}]: unknown colour '{c}'. Use one of {', '.join(NAMED)} or [r, g, b]")
+        return NAMED[c.lower()]
+    if isinstance(c, (list, tuple)) and len(c) == 3 and all(0 <= float(v) <= 1 for v in c):
+        return tuple(float(v) for v in c)
+    raise SystemExit(f"robots.colours[{i}]: {c!r} is not a colour name or [r, g, b] with values 0-1")
+
+
+def hue_deg(rgb):
+    return colorsys.rgb_to_hsv(*rgb)[0] * 360
+
+
+def hue_dist(a, b):
+    d = abs(a - b) % 360
+    return min(d, 360 - d)
+
+
+COLOURS = [parse_colour(c, i) for i, c in enumerate(cfg["robots"].get("colours") or list(NAMED)[:6])][:N]
+while len(COLOURS) < N:  # fill the biggest gap on the hue wheel
+    used = [hue_deg(c) for c in COLOURS if colorsys.rgb_to_hsv(*c)[1] > 0.15]
+    best = max(range(0, 360, 5), key=lambda h: min((hue_dist(h, u) for u in used), default=360))
+    COLOURS.append(colorsys.hsv_to_rgb(best / 360, 0.75, 0.95))
 STEEL = "<ambient>0.15 0.18 0.22 1</ambient><diffuse>0.2 0.24 0.3 1</diffuse><specular>0.4 0.4 0.4 1</specular>"
 
 
@@ -151,7 +178,7 @@ def label(i):
 
 def carriage(i, yaw):
     n = f"carriage_{i}"
-    rgb = COLOURS[(i - 1) % len(COLOURS)]
+    rgb = COLOURS[i - 1]
     return f"""
     <!-- robot {label(i)} -->
     <link name="{n}">
@@ -240,6 +267,25 @@ if cx1 > 0.95 * half_view:
     need = cx1 / 0.95 / math.tan(math.radians(float(cam["fov_deg"])) / 2) + top
     warnings.append(f"robots leave the overhead camera view at ring_radius {R:.2f} m: "
                     f"set camera.height_above_rail >= {need:.2f} (or widen fov_deg)")
+
+# colours the vision node could confuse (similar hue, or both near-grey)
+for a in range(N):
+    for b in range(a + 1, N):
+        ca, cb = colorsys.rgb_to_hsv(*COLOURS[a]), colorsys.rgb_to_hsv(*COLOURS[b])
+        grey_a, grey_b = ca[1] < 0.15, cb[1] < 0.15
+        if (grey_a and grey_b) or (not grey_a and not grey_b and hue_dist(ca[0] * 360, cb[0] * 360) < 15):
+            warnings.append(f"robots {label(a + 1)} and {label(b + 1)} have very similar colours: "
+                            f"the vision node may mix them up. Change robots.colours in config.yaml")
+
+# robot list for other tools (vision node, controller): same labels, links and colours as the model
+(model_dir / "robots.json").write_text(json.dumps({
+    "generated_by": "tools/make_model.py from config.yaml (do not edit)",
+    "robots": [{"label": label(i + 1), "link": f"carriage_{i + 1}", "joint": f"carriage_{i + 1}_joint",
+                "cmd_topic": f"/gantry/carriage_{i + 1}/cmd_vel",
+                "start_angle_deg": round((START_DEG - 360 * i / N) % 360, 3),  # A, B, C, ... placed clockwise
+                "rgb": [round(v, 3) for v in COLOURS[i]], "hue_deg": round(hue_deg(COLOURS[i]), 1)}
+               for i in range(N)],
+}, indent=2) + "\n")
 
 summary = (f"{N} robots ({', '.join(label(i + 1) for i in range(N))}) {360 / N:g} deg apart, "
            f"orientation {'up' if UP else 'down'}, ring radius {R:.3f} m, rail at {H} m, overhead camera at {CAM_Z:.2f} m")

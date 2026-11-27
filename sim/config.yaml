@@ -6,6 +6,11 @@ robots:
   first_angle_deg: 180      # where robot A starts. 0 = +X (right), 90 = +Y (top), 180 = left
   speeds: [0.4, 0.4, 0.4, 0.4, 0.4]  # rad/s for A, B, C, ... used by tools/drive.py (+ = counter-clockwise from above)
                               # missing entries = 0 (robot stays still)
+  colours: [green, purple, pink, orange, blue, yellow]  # A, B, C, ... in order
+                              # a name (green purple pink orange blue yellow red cyan white)
+                              # or [r, g, b] with values 0-1, e.g. [1.0, 0.2, 0.2]
+                              # robots beyond the list get an auto-picked hue, far from the others
+                              # every robot needs a DIFFERENT colour: the vision node tells them apart by colour
 
 gantry:
   orientation: up           # up   = robots ride on top of the rail, work surface facing up (toward the camera)

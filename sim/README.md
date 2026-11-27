@@ -11,6 +11,7 @@ All settings are in **`sim/config.yaml`**:
 | `robots.count` | number of robots, spaced evenly (2 → 180°, 3 → 120°, 4 → 90°) |
 | `robots.first_angle_deg` | where robot A starts (0 = right, 90 = top, 180 = left) |
 | `robots.speeds` | default speed per robot for `drive.py` (rad/s) |
+| `robots.colours` | colour of A, B, C, ... (name or `[r, g, b]` 0–1). Robots past the list get an auto-picked distinct hue; launcher warns if two are too similar |
 | `gantry.orientation` | `up` = robots on top of the rail, box opening facing up; `down` = hanging (CAD orientation) |
 | `gantry.rail_height` | rail height above the floor (m) |
 | `gantry.ring_radius` | radius the robot centres travel on (m, CAD = 0.425). The CAD rail is moved in/out, profile unchanged |
@@ -19,6 +20,8 @@ All settings are in **`sim/config.yaml`**:
     ./sim/run_sim.sh                        # regenerates the model from config.yaml, then opens Gazebo
     python sim/tools/drive.py               # speeds from config.yaml
     python sim/tools/drive.py 0.5 0 -0.3    # A, B, C speeds in rad/s (+ = counter-clockwise from above)
+
+Each launch also writes `models/gantry/robots.json` (label, link, topic, start angle, colour per robot) for the vision/controller nodes to read.
 
 Change `config.yaml`, close Gazebo and run `run_sim.sh` again — that's all.
 The launcher prints a WARNING if robots would overlap or leave the overhead camera's view, with the value to fix it.

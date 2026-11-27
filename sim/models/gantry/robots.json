@@ -1,0 +1,70 @@
+{
+  "generated_by": "tools/make_model.py from config.yaml (do not edit)",
+  "robots": [
+    {
+      "label": "A",
+      "link": "carriage_1",
+      "joint": "carriage_1_joint",
+      "cmd_topic": "/gantry/carriage_1/cmd_vel",
+      "start_angle_deg": 180.0,
+      "rgb": [
+        0.55,
+        0.92,
+        0.7
+      ],
+      "hue_deg": 144.3
+    },
+    {
+      "label": "B",
+      "link": "carriage_2",
+      "joint": "carriage_2_joint",
+      "cmd_topic": "/gantry/carriage_2/cmd_vel",
+      "start_angle_deg": 108.0,
+      "rgb": [
+        0.4,
+        0.3,
+        0.85
+      ],
+      "hue_deg": 250.9
+    },
+    {
+      "label": "C",
+      "link": "carriage_3",
+      "joint": "carriage_3_joint",
+      "cmd_topic": "/gantry/carriage_3/cmd_vel",
+      "start_angle_deg": 36.0,
+      "rgb": [
+        1.0,
+        0.72,
+        0.84
+      ],
+      "hue_deg": 334.3
+    },
+    {
+      "label": "D",
+      "link": "carriage_4",
+      "joint": "carriage_4_joint",
+      "cmd_topic": "/gantry/carriage_4/cmd_vel",
+      "start_angle_deg": 324.0,
+      "rgb": [
+        1.0,
+        0.65,
+        0.15
+      ],
+      "hue_deg": 35.3
+    },
+    {
+      "label": "E",
+      "link": "carriage_5",
+      "joint": "carriage_5_joint",
+      "cmd_topic": "/gantry/carriage_5/cmd_vel",
+      "start_angle_deg": 252.0,
+      "rgb": [
+        0.25,
+        0.7,
+        0.95
+      ],
+      "hue_deg": 201.4
+    }
+  ]
+}
