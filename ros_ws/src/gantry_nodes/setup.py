@@ -28,6 +28,7 @@ setup(
     entry_points={
         'console_scripts': [
             'angle_printer = gantry_nodes.angle_printer:main',
+            'frame_saver = gantry_nodes.frame_saver:main',
         ],
     },
 )
